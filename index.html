@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart University Ride Sharing System - DAA Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ======================================================================
+         SIDEBAR NAVIGATION
+         ====================================================================== -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+                </svg>
+            </div>
+            <h1 class="brand-title">RIDE SHARING DAA</h1>
+        </div>
+
+        <nav class="nav-links">
+            <li class="nav-item active" data-tab="dashboard">
+                <button>
+                    <svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3v-6a1 1 0 011-1h2a1 1 0 011 1v6h3a1 1 0 001-1V10"/></svg>
+                    Dashboard Map
+                </button>
+            </li>
+            <li class="nav-item" data-tab="driver-tab">
+                <button>
+                    <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 100 10 5 5 0 000-10zM20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/></svg>
+                    Register Driver
+                </button>
+            </li>
+            <li class="nav-item" data-tab="rider-tab">
+                <button>
+                    <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                    Rider Hub
+                </button>
+            </li>
+            <li class="nav-item" data-tab="bookings-tab">
+                <button>
+                    <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                    Bookings Ledger
+                </button>
+            </li>
+            <li class="nav-item" data-tab="daa-tab">
+                <button>
+                    <svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    DAA Study Lab
+                </button>
+            </li>
+        </nav>
+    </aside>
+
+    <!-- ======================================================================
+         MAIN VIEWPORT
+         ====================================================================== -->
+    <main class="main-content">
+        <header class="top-bar">
+            <div>
+                <h2 id="view-title" class="page-title">Dehradun Routing Dashboard</h2>
+                <p id="view-subtitle" class="page-subtitle">Visual shortest-path and route similarity analysis</p>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">
+                DAA MINI-PROJECT • DEHRADUN
+            </div>
+        </header>
+
+        <!-- Dynamic Alert Container -->
+        <div id="alert-container"></div>
+
+        <!-- ======================================================================
+             TAB: DASHBOARD MAP
+             ====================================================================== -->
+        <section id="dashboard" class="tab-panel active">
+            <div class="map-layout">
+                <!-- Info Panel -->
+                <div class="glass-card" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <h3 style="font-size: 1.25rem; font-weight: 700; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.75rem;">
+                        System Statistics & Live Feed
+                    </h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div style="background-color: var(--bg-secondary); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-glass);">
+                            <p style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Active Drivers</p>
+                            <h4 id="stat-active-drivers" style="font-size: 1.75rem; font-weight: 800; color: var(--accent-orange); margin-top: 0.25rem;">0</h4>
+                        </div>
+                        <div style="background-color: var(--bg-secondary); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-glass);">
+                            <p style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Bookings Done</p>
+                            <h4 id="stat-bookings" style="font-size: 1.75rem; font-weight: 800; color: var(--accent-green); margin-top: 0.25rem;">0</h4>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 style="font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.75rem; text-transform: uppercase;">
+                            Active Roster List
+                        </h4>
+                        <div id="quick-drivers-list" style="display: flex; flex-direction: column; gap: 0.75rem; max-height: 250px; overflow-y: auto;">
+                            <!-- Populated in JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Map Visualizer -->
+                <div class="glass-card map-visualizer">
+                    <svg class="dehradun-svg" id="dehradun-svg" viewBox="0 0 800 550">
+                        <!-- Group for edge lines -->
+                        <g id="svg-edges"></g>
+                        <!-- Group for edge distance text -->
+                        <g id="svg-weights"></g>
+                        <!-- Group for pulsing nodes -->
+                        <g id="svg-pulses"></g>
+                        <!-- Group for vertices -->
+                        <g id="svg-nodes"></g>
+                        <!-- Group for label texts -->
+                        <g id="svg-labels"></g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             TAB: REGISTER DRIVER
+             ====================================================================== -->
+        <section id="driver-tab" class="tab-panel">
+            <div style="max-width: 600px;" class="glass-card">
+                <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.75rem;">
+                    Driver Registration Module
+                </h3>
+                
+                <form id="driver-form">
+                    <div class="form-group">
+                        <label for="driver-name">Driver / Student Name</label>
+                        <input type="text" id="driver-name" class="form-control" placeholder="e.g. Vikram" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="driver-phone">Contact Phone Number</label>
+                        <input type="text" id="driver-phone" class="form-control" placeholder="e.g. +91-98765-XXXXX" required>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div class="form-group">
+                            <label for="driver-src">Current Location</label>
+                            <select id="driver-src" class="form-control" required>
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="driver-dest">Target Destination</label>
+                            <select id="driver-dest" class="form-control" required>
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="driver-seats">Available Seats</label>
+                        <input type="number" id="driver-seats" class="form-control" min="1" max="6" value="3" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Register Ride Provider</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             TAB: RIDER HUB
+             ====================================================================== -->
+        <section id="rider-tab" class="tab-panel">
+            <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem;">
+                <!-- Rider Request Panel -->
+                <div class="glass-card" style="height: fit-content;">
+                    <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.75rem;">
+                        Rider Search & Book
+                    </h3>
+                    <form id="rider-form">
+                        <div class="form-group">
+                            <label for="rider-name">Rider Name</label>
+                            <input type="text" id="rider-name" class="form-control" placeholder="e.g. Rahul" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rider-src">Pickup Location</label>
+                            <select id="rider-src" class="form-control" required>
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rider-dest">Drop Destination</label>
+                            <select id="rider-dest" class="form-control" required>
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width: 100%;">Find Matches & Shortest Route</button>
+                    </form>
+                </div>
+
+                <!-- Match List Panel -->
+                <div class="glass-card" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <h3 style="font-size: 1.25rem; font-weight: 700; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.75rem;">
+                        Algorithmic Driver Matches
+                    </h3>
+                    
+                    <div id="route-analysis-box" style="display: none; background-color: var(--bg-secondary); padding: 1rem 1.25rem; border-radius: 10px; border-left: 4px solid var(--accent-cyan);">
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                            Shortest Route: <strong id="route-distance" style="color: var(--accent-cyan);">0 km</strong>
+                        </p>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">
+                            Path: <span id="route-path-text" style="font-family: 'JetBrains Mono', monospace;">-</span>
+                        </p>
+                    </div>
+
+                    <div id="matches-container" class="matching-results">
+                        <p style="color: var(--text-muted); text-align: center; padding: 2rem 0;">
+                            Select pickup/drop endpoints to view matching drivers.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             TAB: BOOKINGS LEDGER
+             ====================================================================== -->
+        <section id="bookings-tab" class="tab-panel">
+            <div class="glass-card">
+                <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.75rem;">
+                    Real-time Ride Bookings ledger
+                </h3>
+                
+                <div class="table-responsive">
+                    <table class="table" id="bookings-table">
+                        <thead>
+                            <tr>
+                                <th>Rider</th>
+                                <th>Assigned Driver</th>
+                                <th>Driver Phone</th>
+                                <th>Pickup Point</th>
+                                <th>Destination</th>
+                                <th>Distance</th>
+                                <th>Fare</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookings-tbody">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             TAB: DAA STUDY LAB
+             ====================================================================== -->
+        <section id="daa-tab" class="tab-panel">
+            <div class="daa-grid">
+                <!-- Dijkstra and PQ -->
+                <div class="glass-card daa-card">
+                    <h3>Dijkstra Pathfinding & Min-Heap</h3>
+                    <p>
+                        Dijkstra's Algorithm solves the <strong>Single-Source Shortest Path (SSSP)</strong> problem on a weighted graph where all edge weights are non-negative.
+                    </p>
+                    <p>
+                        By optimizing vertex relaxation using a <strong>Min-Heap Priority Queue</strong>, we can extract the minimum distance node in <code>O(log V)</code> time rather than doing a linear scan in <code>O(V)</code>.
+                    </p>
+                    
+                    <h4 style="font-size: 1rem; margin-top: 1.5rem; margin-bottom: 0.5rem;">Complexity Analysis</h4>
+                    <table class="table complexity-table">
+                        <thead>
+                            <tr>
+                                <th>Algorithmic Step</th>
+                                <th>Time Complexity</th>
+                                <th>Space Complexity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Dijkstra (Heap)</strong></td>
+                                <td><code>O((V + E) log V)</code></td>
+                                <td><code>O(V + E)</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Driver Search</strong></td>
+                                <td><code>O(D)</code> (SSSP Optimised)</td>
+                                <td><code>O(V)</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Constraint sanitation</strong></td>
+                                <td><code>O(1)</code></td>
+                                <td><code>O(1)</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Detour matching details -->
+                <div class="glass-card daa-card">
+                    <h3>Route Similarity Matching Logic</h3>
+                    <p>
+                        A simple matching system only matches closest pickup locations, which fails if the driver is headed in an opposite direction. Our algorithm evaluates a <strong>Detour Score Heuristic</strong>:
+                    </p>
+                    <div style="background-color: var(--bg-secondary); padding: 1.25rem; border-radius: 10px; margin: 1rem 0; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; border: 1px solid var(--border-glass);">
+                        Detour = D(Driver_Loc, Rider_Src) + D(Rider_Src, Rider_Dest) + D(Rider_Dest, Driver_Dest) - D(Driver_Loc, Driver_Dest)
+                    </div>
+                    <p>
+                        <strong>Optimization Detail:</strong> Instead of running Dijkstra <code>O(D)</code> times to compute matches, we perform just <strong>2 SSSP Dijkstra queries</strong>:
+                        <br>1. Dijkstra from <strong>Rider Source</strong> (gives <code>D(Rider_Src, Driver_Loc)</code> for all drivers)
+                        <br>2. Dijkstra from <strong>Rider Destination</strong> (gives <code>D(Rider_Dest, Driver_Dest)</code> for all drivers)
+                        <br>This reduces computation from <code>O(D * (V + E) log V)</code> to a highly scalable <code>O((V + E) log V + D)</code> runtime.
+                    </p>
+                    
+                    <h4 style="font-size: 1rem; margin-top: 1.25rem;">University Constraints</h4>
+                    <p>
+                        To ensure resource sanitation, rides are only matched if exactly one endpoint is inside the campus (XOR):
+                        <br><code>Source &isin; {GEHU, GEU} &oplus; Destination &isin; {GEHU, GEU}</code>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- App Module Scripts -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>

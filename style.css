@@ -1,0 +1,720 @@
+/* ============================================================================
+   GOOGLE FONTS & RESET
+   ============================================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+    /* Harmonious Cyberpunk / Dark Mode Palette */
+    --bg-primary: hsl(222, 24%, 6%);
+    --bg-secondary: hsl(222, 20%, 10%);
+    --bg-glass: hsla(222, 20%, 14%, 0.55);
+    --border-glass: hsla(222, 20%, 25%, 0.35);
+    --border-glass-glow: hsla(180, 100%, 50%, 0.25);
+    
+    --text-primary: hsl(210, 20%, 98%);
+    --text-secondary: hsl(218, 12%, 75%);
+    --text-muted: hsl(218, 10%, 50%);
+
+    --accent-cyan: hsl(184, 96%, 48%);
+    --accent-cyan-glow: hsla(184, 96%, 48%, 0.4);
+    --accent-orange: hsl(22, 96%, 56%);
+    --accent-orange-glow: hsla(22, 96%, 56%, 0.3);
+    --accent-green: hsl(145, 80%, 42%);
+    --accent-red: hsl(355, 84%, 55%);
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --shadow-premium: 0 16px 36px hsla(0, 0%, 0%, 0.4);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    height: 100vh;
+    display: flex;
+}
+
+/* ============================================================================
+   LAYOUT STRUCTURE
+   ============================================================================ */
+
+/* Sidebar Navigation */
+.sidebar {
+    width: 280px;
+    background-color: var(--bg-secondary);
+    border-right: 1px solid var(--border-glass);
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem 1.5rem;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 3.5rem;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-orange));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 15px var(--accent-cyan-glow);
+}
+
+.brand-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--text-primary);
+}
+
+.brand-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    background: linear-gradient(to right, var(--text-primary), var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.nav-item button {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 550;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: var(--transition-smooth);
+}
+
+.nav-item button svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--text-secondary);
+    fill: none;
+    stroke-width: 2px;
+    transition: var(--transition-smooth);
+}
+
+.nav-item button:hover {
+    background-color: var(--bg-glass);
+    color: var(--text-primary);
+}
+
+.nav-item button:hover svg {
+    stroke: var(--text-primary);
+}
+
+.nav-item.active button {
+    background: linear-gradient(to right, var(--bg-glass), transparent);
+    border-left: 3px solid var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+
+.nav-item.active button svg {
+    stroke: var(--accent-cyan);
+}
+
+/* Main Dashboard Panel */
+.main-content {
+    flex: 1;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 2.5rem;
+    background: radial-gradient(circle at 80% 20%, hsl(222, 20%, 8%) 0%, var(--bg-primary) 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.page-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+/* Tab Panels */
+.tab-panel {
+    display: none;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+/* ============================================================================
+   GLASS CARD / UTILITIES
+   ============================================================================ */
+.glass-card {
+    background-color: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: var(--shadow-premium);
+    backdrop-filter: blur(12px);
+    transition: var(--transition-smooth);
+}
+
+.glass-card:hover {
+    border-color: hsla(222, 20%, 30%, 0.45);
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-control {
+    width: 100%;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+.form-control:focus {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 10px var(--accent-cyan-glow);
+}
+
+select.form-control option {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-cyan), hsl(184, 96%, 35%));
+    color: var(--bg-primary);
+    border: none;
+    border-radius: 10px;
+    padding: 0.9rem 1.75rem;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px var(--accent-cyan-glow);
+    transition: var(--transition-smooth);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px hsla(184, 96%, 48%, 0.6);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Alerts */
+.alert {
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 550;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    animation: slideIn 0.3s ease-out;
+}
+
+.alert-danger {
+    background-color: hsla(355, 84%, 55%, 0.15);
+    border: 1px solid var(--accent-red);
+    color: hsl(355, 90%, 75%);
+}
+
+.alert-success {
+    background-color: hsla(145, 80%, 42%, 0.15);
+    border: 1px solid var(--accent-green);
+    color: hsl(145, 85%, 75%);
+}
+
+/* ============================================================================
+   MAP VIEW GRID & SVG MAP
+   ============================================================================ */
+.map-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2rem;
+}
+
+/* SVG Pathfinder Box */
+.map-visualizer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+svg.dehradun-svg {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    background-color: hsl(222, 20%, 8%);
+    border-radius: 12px;
+    border: 1px solid var(--border-glass);
+}
+
+/* SVG Elements styling */
+.svg-edge {
+    stroke: hsl(222, 20%, 20%);
+    stroke-width: 3.5;
+    transition: var(--transition-smooth);
+}
+
+.svg-edge-bg {
+    stroke: transparent;
+    stroke-width: 12;
+    cursor: pointer;
+}
+
+.svg-edge-active {
+    stroke: var(--accent-cyan);
+    stroke-width: 5;
+    stroke-dasharray: 8 4;
+    animation: dashPath 15s linear infinite;
+    filter: drop-shadow(0 0 6px var(--accent-cyan));
+}
+
+.svg-edge-driver {
+    stroke: var(--accent-orange);
+    stroke-width: 4.5;
+    stroke-dasharray: 6 3;
+    animation: dashPath 20s linear infinite;
+    filter: drop-shadow(0 0 4px var(--accent-orange-glow));
+}
+
+.svg-node {
+    fill: var(--bg-secondary);
+    stroke: hsl(222, 20%, 30%);
+    stroke-width: 3;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.svg-node:hover {
+    stroke: var(--text-primary);
+    r: 10;
+}
+
+.svg-node-uni {
+    stroke: var(--accent-cyan);
+    filter: drop-shadow(0 0 4px var(--accent-cyan-glow));
+}
+
+.svg-node-active {
+    fill: var(--accent-cyan);
+    stroke: var(--text-primary);
+    stroke-width: 4;
+    r: 11;
+    filter: drop-shadow(0 0 10px var(--accent-cyan));
+}
+
+.svg-node-driver {
+    stroke: var(--accent-orange);
+    filter: drop-shadow(0 0 8px var(--accent-orange));
+}
+
+.svg-text {
+    font-size: 11px;
+    font-weight: 700;
+    fill: var(--text-secondary);
+    pointer-events: none;
+    user-select: none;
+    text-shadow: 0 2px 4px black;
+}
+
+.svg-text-uni {
+    fill: var(--accent-cyan);
+}
+
+.svg-weight-text {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    fill: var(--text-muted);
+    pointer-events: none;
+}
+
+/* ============================================================================
+   MATCHING & LIST CARDS
+   ============================================================================ */
+
+/* Drivers grid */
+.drivers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.driver-card {
+    background-color: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.driver-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-orange);
+    box-shadow: 0 8px 24px hsla(22, 96%, 56%, 0.15);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.driver-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.seats-badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background-color: hsla(145, 80%, 42%, 0.15);
+    border: 1px solid var(--accent-green);
+    color: hsl(145, 85%, 70%);
+}
+
+.card-body p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.card-body strong {
+    color: var(--text-primary);
+}
+
+/* Rider Matching Results */
+.matching-results {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.match-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+    align-items: center;
+    gap: 1rem;
+    transition: var(--transition-smooth);
+}
+
+.match-card:hover {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 4px 15px var(--accent-cyan-glow);
+}
+
+.match-info h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.match-info p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.match-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.match-stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.match-stat-val {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.match-stat-val.detour-ideal {
+    color: var(--accent-green);
+}
+
+.btn-book {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-book:hover {
+    background-color: var(--accent-cyan);
+    color: var(--bg-primary);
+    box-shadow: 0 4px 12px var(--accent-cyan-glow);
+}
+
+/* ============================================================================
+   TABLE STYLING (BOOKING LOGS)
+   ============================================================================ */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    text-align: left;
+}
+
+.table th, .table td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.table th {
+    background-color: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.table td {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.table tr:hover td {
+    background-color: hsla(222, 20%, 15%, 0.3);
+}
+
+.empty-table-msg {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+/* ============================================================================
+   DAA STUDY LAB
+   ============================================================================ */
+.daa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.daa-card {
+    height: 100%;
+}
+
+.daa-card h3 {
+    font-size: 1.25rem;
+    color: var(--accent-cyan);
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-glass);
+    padding-bottom: 0.75rem;
+}
+
+.daa-card h4 {
+    margin-top: 1rem;
+    color: var(--text-primary);
+}
+
+.daa-card p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.daa-card ul {
+    list-style-position: inside;
+    margin: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.daa-card li {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.daa-card code {
+    background-color: var(--bg-secondary);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent-orange);
+}
+
+.complexity-table {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.complexity-table th, .complexity-table td {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+}
+
+/* ============================================================================
+   ANIMATIONS & KEYFRAMES
+   ============================================================================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes dashPath {
+    to {
+        stroke-dashoffset: -1000;
+    }
+}
+
+/* Map visual pulse */
+.node-pulse {
+    animation: nodePulse 2s infinite;
+}
+
+@keyframes nodePulse {
+    0% {
+        r: 9;
+        stroke-width: 3;
+        opacity: 1;
+    }
+    50% {
+        r: 15;
+        stroke-width: 1;
+        opacity: 0.2;
+    }
+    100% {
+        r: 9;
+        stroke-width: 3;
+        opacity: 0;
+    }
+}
+
+/* Mobile warning wrapper (just in case they open it on a small layout) */
+@media (max-width: 1024px) {
+    .map-layout {
+        grid-template-columns: 1fr;
+    }
+    body {
+        flex-direction: column;
+        height: auto;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-glass);
+        padding: 1.5rem;
+    }
+    .brand {
+        margin-bottom: 1.5rem;
+    }
+    .main-content {
+        padding: 1.5rem;
+        height: auto;
+    }
+    .daa-grid {
+        grid-template-columns: 1fr;
+    }
+    .match-card {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        padding: 1.5rem;
+    }
+}
